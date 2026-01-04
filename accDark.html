@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #050505;
+        overflow-x: hidden;
+      }
+
+      /* 1. ANIMATED BACKGROUND LINES */
+      .bg-grid-diagonal {
+        background-image: repeating-linear-gradient(
+          125deg,
+          transparent,
+          rgba(255, 255, 255, 0.03) 40px,
+          rgba(255, 255, 255, 0.03) 41px
+        );
+        background-size: 200% 200%;
+        animation: drift 60s linear infinite;
+      }
+
+      @keyframes drift {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 100% 100%;
+        }
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.5;
+          transform: translateX(-50%) scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: translateX(-50%) scale(1.2);
+        }
+      }
+
+      /* 3. FLOATING PARTICLES (Updated for all 9 particles) */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0;
+        animation: floatUp 5s infinite ease-in;
+      }
+
+      /* Original 3 */
+      .p-1 {
+        width: 4px;
+        height: 4px;
+        background: #fb923c;
+        left: 45%;
+        animation-delay: 0s;
+      }
+      .p-2 {
+        width: 6px;
+        height: 6px;
+        background: #fca5a5;
+        left: 52%;
+        animation-delay: 1.5s;
+      }
+      .p-3 {
+        width: 3px;
+        height: 3px;
+        background: #fbbf24;
+        left: 48%;
+        animation-delay: 3s;
+      }
+
+      /* New added particles (Fixed visibility) */
+      .p-4 {
+        width: 2px;
+        height: 2px;
+        background: #fed7aa;
+        left: 42%;
+        animation-delay: 0.5s;
+        animation-duration: 6s;
+      }
+      .p-5 {
+        width: 5px;
+        height: 5px;
+        background: #ea580c;
+        left: 55%;
+        animation-delay: 2.2s;
+        animation-duration: 4.5s;
+      }
+      .p-6 {
+        width: 3px;
+        height: 3px;
+        background: #fdba74;
+        left: 46%;
+        animation-delay: 4s;
+      }
+      .p-7 {
+        width: 4px;
+        height: 4px;
+        background: #f87171;
+        left: 50%;
+        animation-delay: 1s;
+      }
+      .p-8 {
+        width: 2px;
+        height: 2px;
+        background: #fff7ed;
+        left: 58%;
+        animation-delay: 3.5s;
+      }
+      .p-9 {
+        width: 3px;
+        height: 3px;
+        background: #fbbf24;
+        left: 40%;
+        animation-delay: 2.8s;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.8;
+        }
+        80% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-120px) scale(0.5);
+          opacity: 0;
+        }
+      }
+
+
+
+      /* Dashboard Animation */
+      .fade-in-up {
+        animation: fadeInUp 1s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="text-white min-h-screen flex flex-col bg-grid-diagonal relative overflow-hidden"
+  >
+    <nav
+      class="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-20"
+    >
+      <div class="flex items-center gap-2">
+        <div
+          class="w-8 h-8 bg-white text-black rounded font-bold flex items-center justify-center text-xl italic"
+        >
+          A
+        </div>
+        <span class="font-medium text-lg">Startup</span>
+      </div>
+      <div
+        class="hidden md:flex items-center gap-8 text-sm text-gray-400 font-medium"
+      >
+        <a href="#" class="hover:text-white transition">Features</a>
+        <a href="#" class="hover:text-white transition">Pricing</a>
+        <a href="#" class="hover:text-white transition">Contact</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <button class="text-gray-400 hover:text-white">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <a href="#" class="text-sm font-medium hover:text-gray-300">Login</a>
+        <a
+          href="#"
+          class="bg-white text-black px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-200 transition"
+          >Book a call</a
+        >
+      </div>
+    </nav>
+
+    <main
+      class="flex-grow flex flex-col items-center pt-20 md:pt-32 px-4 relative hero-glow w-full"
+    >
+      <div
+        class="absolute top-[60%] left-0 w-full h-32 pointer-events-none z-0"
+      >
+        <div class="particle p-1"></div>
+        <div class="particle p-2"></div>
+        <div class="particle p-3"></div>
+        <div class="particle p-4"></div>
+        <div class="particle p-5"></div>
+        <div class="particle p-6"></div>
+        <div class="particle p-7"></div>
+        <div class="particle p-8"></div>
+        <div class="particle p-9"></div>
+      </div>
+
+      <div class="text-center max-w-4xl mx-auto z-10">
+        <h1
+          class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] relative"
+        >
+          Deploy your website<br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-b from-gray-200 to-gray-500"
+            >in seconds, not hours.</span
+          >
+        </h1>
+
+        <p class="mt-8 text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+          With our state of the art, cutting edge tech, we do nothing.
+        </p>
+
+        <div
+          class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <button
+            class="w-full sm:w-auto px-8 py-3 bg-zinc-900 border border-zinc-800 rounded-lg text-sm font-medium hover:bg-zinc-800 transition hover:scale-105 transform duration-200 shadow-lg shadow-orange-900/10"
+          >
+            Create account
+          </button>
+          <button
+            class="w-full sm:w-auto px-8 py-3 bg-white text-black rounded-lg text-sm font-semibold hover:bg-gray-200 transition hover:scale-105 transform duration-200"
+          >
+            Book a call
+          </button>
+        </div>
+      </div>
+
+ 
+    </main>
+  </body>
+</html>

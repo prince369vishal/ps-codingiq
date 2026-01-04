@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Landing Page - Light Mode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        /* Light Mode Background */
+        background-color: #fafafa;
+        /* Removed overflow-y: scroll; as it's the default browser behavior */
+      }
+
+      /* 1. ANIMATED BACKGROUND LINES (Inverted to Dark on Light) */
+      .bg-grid-diagonal {
+        background-image: repeating-linear-gradient(
+          125deg,
+          transparent,
+          transparent 20px,
+          rgba(0, 0, 0, 0.05) 40px,
+          /* Dark line, subtle opacity */ rgba(0, 0, 0, 0.05) 41px
+        );
+        background-size: 200% 200%;
+        animation: drift 60s linear infinite;
+      }
+
+      @keyframes drift {
+        0% {
+          background-position: 0% 0%;
+        }
+        100% {
+          background-position: 100% 100%;
+        }
+      }
+
+      /* Note: Particles, glow, and star animations are removed/hidden for a cleaner light mode look. */
+
+      /* Dashboard Animation */
+      .fade-in-up {
+        animation: fadeInUp 1s ease-out forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="text-gray-800 min-h-screen flex flex-col bg-grid-diagonal relative"
+  >
+    <nav
+      class="w-full max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-20 bg-transparent"
+    >
+      <div class="flex items-center gap-2">
+        <div
+          class="w-8 h-8 bg-black text-white rounded font-bold flex items-center justify-center text-xl italic"
+        >
+          A
+        </div>
+        <span class="font-medium text-lg">Startup</span>
+      </div>
+      <div
+        class="hidden md:flex items-center gap-8 text-sm text-gray-600 font-medium"
+      >
+        <a href="#" class="hover:text-black transition">Features</a>
+        <a href="#" class="hover:text-black transition">Pricing</a>
+        <a href="#" class="hover:text-black transition">Contact</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <button class="text-gray-600 hover:text-black">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+        <a href="#" class="text-sm font-medium hover:text-gray-600">Login</a>
+        <a
+          href="#"
+          class="bg-black text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-800 transition"
+          >Book a call</a
+        >
+      </div>
+    </nav>
+
+    <main
+      class="flex-grow flex flex-col items-center pt-20 md:pt-32 px-4 relative w-full"
+    >
+      <div class="text-center max-w-4xl mx-auto z-10">
+        <h1
+          class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] relative text-gray-900"
+        >
+          Deploy your website<br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-b from-gray-900 to-gray-500"
+            >in seconds, not hours.</span
+          >
+        </h1>
+
+        <p class="mt-8 text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+          With our state of the art, cutting edge tech, we do nothing.
+        </p>
+
+        <div
+          class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
+          <button
+            class="w-full sm:w-auto px-8 py-3 bg-white border border-gray-300 text-gray-800 rounded-lg text-sm font-medium hover:bg-gray-100 transition hover:scale-105 transform duration-200 shadow-sm"
+          >
+            Create account
+          </button>
+          <button
+            class="w-full sm:w-auto px-8 py-3 bg-black text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition hover:scale-105 transform duration-200"
+          >
+            Book a call
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="mt-24 w-full max-w-6xl mx-auto relative z-10 px-4 fade-in-up"
+        style="animation-delay: 0.2s"
+      >
+        <div
+          class="bg-white border border-gray-200 rounded-t-3xl p-1 md:p-2 pb-0 shadow-xl"
+        >
+          <div
+            class="bg-white rounded-t-2xl flex h-[400px] w-full border border-gray-100 shadow-inner"
+          >
+            <div
+              class="w-64 bg-gray-50 border-r border-gray-200 hidden md:flex flex-col p-6"
+            >
+              <div class="text-xl font-bold text-gray-900 mb-8">Unhost</div>
+
+              <div class="space-y-1">
+                <div
+                  class="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-100 rounded cursor-pointer transition"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  <span class="text-sm font-medium">Dashboard</span>
+                </div>
+                <div
+                  class="flex items-center gap-3 px-3 py-2 text-black bg-gray-200 rounded cursor-pointer"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                    ></path>
+                  </svg>
+                  <span class="text-sm font-medium">Deployments</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col">
+              <div
+                class="h-16 border-b border-gray-200 bg-white px-8 flex items-center justify-between rounded-tr-2xl"
+              >
+                <h2 class="font-semibold text-gray-800">Deployments</h2>
+                <div class="flex items-center gap-4">
+                  <div class="relative">
+                    <input
+                      type="text"
+                      placeholder="Search deployments..."
+                      class="pl-3 pr-8 py-1.5 border border-gray-300 rounded text-sm w-48 focus:outline-none focus:border-gray-400 text-gray-600 transition"
+                    />
+                  </div>
+                  <div
+                    class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-300 transition cursor-pointer"
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                      ></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-8 bg-white flex-1 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-6">
+                  <h3 class="font-semibold text-gray-800">
+                    Recent Deployments
+                  </h3>
+                  <button
+                    class="bg-indigo-600 text-white text-xs px-3 py-2 rounded flex items-center gap-2 hover:bg-indigo-700 transition transform active:scale-95 shadow-md shadow-indigo-200"
+                  >
+                    <span>+</span> New Deployment
+                  </button>
+                </div>
+
+                <div
+                  class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-3 shadow-sm h-32 w-full animate-pulse"
+                >
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    <div class="h-2 w-24 bg-gray-300 rounded"></div>
+                  </div>
+                  <div class="h-2 w-full bg-gray-200 rounded mb-2"></div>
+                  <div class="h-2 w-2/3 bg-gray-200 rounded"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section class="py-24 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-gray-900 tracking-tight">
+            Everything you need to launch.
+          </h2>
+          <p class="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
+            From instant deployment to automatic scaling, Unhost handles the
+            hard parts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white border border-gray-200 rounded-xl p-8 shadow-lg transition duration-300 hover:shadow-2xl hover:border-indigo-400"
+          >
+            <div
+              class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center mb-6 shadow-md shadow-indigo-200"
+            >
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Instant Global CDN
+            </h3>
+            <p class="text-gray-600">
+              Deployments are automatically distributed across our global
+              network, ensuring blazing fast load times everywhere.
+            </p>
+          </div>
+
+          <div
+            class="bg-white border border-gray-200 rounded-xl p-8 shadow-lg transition duration-300 hover:shadow-2xl hover:border-indigo-400"
+          >
+            <div
+              class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center mb-6 shadow-md shadow-indigo-200"
+            >
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.276a1.18 1.18 0 010 1.667l-6 6a1.18 1.18 0 01-1.667 0l-4-4a1.18 1.18 0 010-1.667l6-6a1.18 1.18 0 011.667 0l4 4a1.18 1.18 0 010 1.667z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Automatic SSL & HTTPS
+            </h3>
+            <p class="text-gray-600">
+              Secure your site instantly. We provide managed SSL certificates
+              and enforce HTTPS across all deployments for free.
+            </p>
+          </div>
+
+          <div
+            class="bg-white border border-gray-200 rounded-xl p-8 shadow-lg transition duration-300 hover:shadow-2xl hover:border-indigo-400"
+          >
+            <div
+              class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center mb-6 shadow-md shadow-indigo-200"
+            >
+              <svg
+                class="w-6 h-6 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 7v10m6-10v10m6-10v10m6-10v10M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">
+              Edge Caching & Scaling
+            </h3>
+            <p class="text-gray-600">
+              Handle traffic spikes effortlessly. Our infrastructure scales
+              automatically to handle millions of requests without manual
+              configuration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-4">
+      <div
+        class="max-w-4xl mx-auto text-center p-12 bg-gray-100 rounded-xl border border-gray-200"
+      >
+        <h2 class="text-3xl font-bold text-gray-900 tracking-tight mb-4">
+          Ready to launch in seconds?
+        </h2>
+        <p class="text-lg text-gray-600 mb-8">
+          Stop worrying about infrastructure and start building. Free forever
+          plan available.
+        </p>
+        <a
+          href="#"
+          class="w-auto px-8 py-3 bg-indigo-600 text-white rounded-lg text-lg font-semibold hover:bg-indigo-700 transition shadow-lg shadow-indigo-300"
+        >
+          Get Started for Free
+        </a>
+      </div>
+    </section>
+
+    <footer class="py-12 border-t border-gray-200 px-4">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-500"
+      >
+        <p>&copy; 2025 Unhost Inc. All rights reserved.</p>
+        <div class="flex space-x-6 mt-4 md:mt-0">
+          <a href="#" class="hover:text-gray-900">Terms</a>
+          <a href="#" class="hover:text-gray-900">Privacy</a>
+          <a href="#" class="hover:text-gray-900">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
